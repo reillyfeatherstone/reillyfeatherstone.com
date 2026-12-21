@@ -1,0 +1,299 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro"
+import { IconArrowNarrowDown, IconArrowNarrowRight } from "@tabler/icons-preact"
+
+const cards = [
+  {
+    title: "1:1 Acting Coaching",
+    description:
+      "Designed for actors wanting dedicated practice, feedback, or preparing for an audition.",
+    points: [
+      "Tailored to your experience, abilities and goals.",
+      "Develop your acting technique and build confidence.",
+      "Work on monologues, scenes and specific roles.",
+      "Personalised feedback, practical guidance and targeted exercises.",
+      "Identify weaknesses to strengthen your overall performance.",
+      "Build skills through focused, one-to-one sessions at your own pace.",
+      "Available online via Google Meet.",
+    ],
+  },
+  {
+    title: "1:1 Drama School Audition Prep",
+    description:
+      "Dedicated coaching for actors preparing for UK drama school auditions. 1:1 online preparation for UK and international applicants.",
+    points: [
+      "Personalised preparation for drama school auditions",
+      "Advice for selecting material",
+      "Refine your performance through text and character work",
+      "Prepare self-tapes and receive constructive feedback",
+      "Practice mock auditions and recall exercises",
+      "Build confidence for auditions and interviews",
+      "Available online via Google Meet.",
+    ],
+  },
+]
+
+const pricing = [
+  {
+    id: "block",
+    title: "5-Session Block",
+    description:
+      "Perfect for actors looking to keep their acting muscles warm, and those preparing for drama school auditions.",
+    price: {
+      amount: 200,
+      unit: "5 x 1-hour sessions",
+    },
+    note: "Valid for use anytime within 12 months of purchase.",
+    cta: "Book the block",
+    badge: "Recommended · Save £50",
+  },
+  {
+    id: "single",
+    title: "60 Minute Session",
+    description:
+      "Ideal for urgent self-tape preparation, audition prep, or focused work on a specific scene or monologue.",
+    price: {
+      amount: 50,
+      unit: "1-hour session",
+    },
+    cta: "Book a session",
+  },
+  {
+    id: "custom",
+    title: "Need something different?",
+    description:
+      "Want more than 5 sessions, or just 30 minutes as a self-tape reader? Get in touch and we'll put together something that suits you.",
+    cta: "Enquire about custom bookings →",
+  },
+]
+
+const [block, single, custom] = pricing
+
+const faqs = [
+  {
+    question: "How do the online sessions work?",
+    answer:
+      "Sessions take place over Google Meet. After you book, I'll send you a link. All you need is a webcam, tablet or phone with a camera, a stable internet connection and a quiet space.",
+  },
+  {
+    question: "Can I bring my own material, or do you provide it?",
+    answer:
+      "Either. You're welcome to bring your own monologue, scene, audition or self-tape. If you'd rather not, or you don't have anything in mind, I can send you a few scripts to choose from. You don't need a specific goal either. Some people use their sessions to prepare for something, and others just want the chance to act, try things out and develop their craft.",
+  },
+  {
+    question: "Do I need to prepare anything beforehand?",
+    answer:
+      "It depends on what you'd like to work on. If you're preparing for an audition, it helps to know your lines as well as you can before we start. For anything else, learning the lines isn't a requirement, as it's your session at the end of the day, but you'll get more out of it if you're atleast familiar with them. Send me the material as soon as you can, ideally 24 hours beforehand, so we can get straight into the work. Feel free to do your own preparation before hand, coming with ideas is great, but it's not essential. We'll work through everything together in the session, and I'll help you pull out your best performance. If you'd like a session but don't have a script, I can send you a few to choose from.",
+  },
+  {
+    question: "Can I speak to you before booking?",
+    answer:
+      "Absolutely! You can either email me, or I also offer a free, no-obligation 15-minute introductory call for anyone interested in coaching. It's an opportunity to tell me a little about what you're looking for, ask any questions and find out more about how I work. Simply send me an email through the contact page requesting a free introductory call, and we'll arrange a time.",
+  },
+  {
+    question: "Can you help with drama school auditions if I'm not in the UK?",
+    answer:
+      "Yes. All sessions are online, so I work with UK and international actors. I can advise on your monologue choices, and give you guidance on what UK drama schools look for.",
+  },
+  {
+    question: "How does the 5-session block work?",
+    answer:
+      "Once you purchase a block, it's entirely up to you how you would like to use it. Some people like to book in regular weekly/monthly sessions and some like to use them when they get big auditions. As long as you use them within 12 months of purchase.",
+  },
+  {
+    question: "Can you be my reader for a self-tape?",
+    answer:
+      "Yes. I can simply read in for you, or I can also help you pull out the best performance, with direction and feedback between takes. It's entirely up to you. A 60-minute session is ideal, as it gives us time to rehearse, record and rework anything if needed. For shorter tapes or those that need less work, a 30-minute session works too. Reach out to book!",
+  },
+  {
+    question: "What is your cancellation or rescheduling policy?",
+    answer:
+      "Life happens. You can reschedule or cancel for free with at least 24 hours' notice. If you give less notice or miss a session, it may count as used. I understand things come up, so I'll always consider the circumstances and how much notice you were able to give, and I'm happy to be flexible where I can.",
+  },
+  {
+    question: "How do I pay?",
+    answer:
+      "You can pay securely online by card, from anywhere in the world. If you're in the UK, you can also pay by bank transfer. Once you reach out with interest, I'll send over the details for whichever you prefer.",
+  },
+]
+---
+
+<BaseLayout title="Coaching">
+  <div class="grid md:grid-cols-4 gap-8 pt-20">
+    <div class="md:col-span-3">
+      <h1
+        class="text-[clamp(2.5rem,9vw,8rem)] font-medium uppercase leading-[0.92] tracking-tight"
+      >
+        1:1 Acting<br />Coaching
+      </h1>
+      <p class="text-muted">
+        I offer focused one-on-one online coaching sessions <strong
+          >for actors at all stages of their journey.</strong
+        > Whether you're preparing for an upcoming audition, want to dig into technique,
+        or are applying to UK drama schools, I'll be led by your goals. Bring your
+        own material or I'll provide it. You can work on something specific, or simply
+        use the session as a chance to act and develop.
+      </p>
+      <p class="text-muted font-bold mt-3">
+        Not sure where to start? Book a free 15-minute call and we'll chat about
+        what you need.
+      </p>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-4 pt-8 border-b border-muted/25 pb-8">
+    <a
+      href="/contact/"
+      class="flex px-4 py-3 bg-accent text-sm text-background border border-accent hover:bg-accent-hover uppercase font-bold"
+    >
+      <span class="pr-1">Book a session</span>
+      <IconArrowNarrowRight size={20} stroke={1} />
+    </a>
+    <a
+      href="#offers"
+      class="flex px-4 py-3 bg-background text-sm text-foreground border border-muted uppercase font-medium hover:text-accent-hover"
+    >
+      <span class="pr-1">Explore Offers</span>
+      <IconArrowNarrowDown size={20} stroke={1} />
+    </a>
+  </div>
+
+  <div
+    id="offers"
+    class="grid lg:grid-cols-2 gap-8 pt-8 border-b border-muted/25 pb-12"
+  >
+    {
+      cards.map((card) => (
+        <div class="bg-card p-8 rounded-sm border border-muted/20 flex flex-col">
+          <h2 class="text-xl font-medium tracking-wide uppercase">
+            {card.title}
+          </h2>
+          <p class="text-muted mt-2 pb-6 mb-6 border-b border-muted/20">
+            {card.description}
+          </p>
+          <ul class="flex flex-col gap-3 pb-6 flex-1">
+            {card.points.map((point) => (
+              <li class="relative pl-5 leading-snug before:absolute before:left-0 before:top-[0.45rem] before:w-1.5 before:h-1.5 before:rounded-full before:bg-accent">
+                {point}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/contact/"
+            class="mr-auto text-accent font-bold uppercase text-sm tracking-wide hover:text-accent-hover"
+          >
+            Book a session →
+          </a>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2 id="pricing" class="pt-12 pb-6 text-3xl scroll-mt-8">Pricing</h2>
+  <div class="pb-12 border-b border-muted/25">
+    <div class="grid lg:grid-cols-5 gap-4">
+      <div
+        class="flex flex-col lg:col-span-2 border border-muted/20 rounded-sm p-8"
+      >
+        <p class="text-sm uppercase tracking-widest text-muted mb-3">
+          {single.title}
+        </p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-medium">£{single.price?.amount}</span>
+          <span class="text-sm text-muted">/ {single.price?.unit}</span>
+        </div>
+        <p class="text-muted text-sm mt-4">{single.description}</p>
+        <div class="mt-auto pt-8">
+          <a
+            href="/contact/"
+            class="block px-6 py-3 text-sm text-center uppercase font-bold bg-card-accent text-foreground hover:text-accent-hover"
+          >
+            {single.cta}
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="relative flex flex-col lg:col-span-3 max-lg:order-first bg-card border border-accent rounded-sm p-8 lg:p-10"
+      >
+        <span
+          class="absolute -top-3 right-8 bg-accent text-background text-xs uppercase font-medium tracking-wide px-3 py-1 rounded-sm"
+        >
+          {block.badge}
+        </span>
+
+        <p class="text-sm uppercase tracking-widest text-muted mb-3">
+          {block.title}
+        </p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-5xl font-medium">£{block.price?.amount}</span>
+          <span class="text-sm text-muted">/ {block.price?.unit}</span>
+        </div>
+        <p class="text-muted mt-4 max-w-xl">{block.description}</p>
+
+        <div
+          class="mt-auto pt-8 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5"
+        >
+          <a
+            href="/contact/"
+            class="px-8 py-3 text-sm text-center uppercase font-bold bg-accent text-background hover:bg-accent-hover whitespace-nowrap"
+          >
+            {block.cta}
+          </a>
+          <p class="text-muted text-xs text-center lg:text-left">
+            {block.note}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-4 flex flex-col md:flex-row md:items-center gap-4 md:gap-8 border border-dashed border-muted/30 rounded-sm px-6 py-4"
+    >
+      <div class="flex-1">
+        <p class="font-medium">{custom.title}</p>
+        <p class="text-muted text-sm mt-1">{custom.description}</p>
+      </div>
+      <a
+        href="/contact/"
+        class="text-accent font-bold uppercase text-sm tracking-wide whitespace-nowrap hover:text-accent-hover"
+      >
+        {custom.cta}
+      </a>
+    </div>
+    <div class="mt-4 p-6 border border-muted/20 rounded-sm text-center">
+      <h3 class="text-xl font-medium mb-2">Want to chat before booking?</h3>
+      <p class="text-muted text-sm max-w-xl mx-auto mb-4">
+        I'm happy to offer a free 15-minute introductory call to discuss your
+        goals, answer any questions and help you decide whether coaching is
+        right for you.
+      </p>
+      <a
+        href="/contact/"
+        class="text-accent font-bold uppercase text-sm tracking-wide hover:text-accent-hover"
+      >
+        Request a free call →
+      </a>
+    </div>
+  </div>
+
+  <h2 id="faq" class="pt-12 pb-6 text-3xl scroll-mt-8">FAQ</h2>
+  <div class="pb-12">
+    {
+      faqs.map((faq) => (
+        <details class="group border-b border-muted/25 first:border-t">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-medium hover:text-accent-hover">
+            {faq.question}
+            <span
+              aria-hidden="true"
+              class="text-accent text-2xl leading-none shrink-0 transition-transform group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p class="text-muted pb-5 max-w-2xl">{faq.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</BaseLayout>

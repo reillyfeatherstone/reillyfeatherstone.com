@@ -1,0 +1,207 @@
+---
+import { Picture } from "astro:assets"
+import BaseLayout from "@layouts/BaseLayout.astro"
+import { IconArrowNarrowDown, IconArrowUpRight } from "@tabler/icons-preact"
+
+const storeUrl =
+  "https://chromewebstore.google.com/detail/nhejabkgoafjpnaoefemmpaikepoaalk"
+
+const screenshot = "https://static.reillyfeatherstone.com/clic-cymraeg.png"
+const screenshotAlt =
+  "ClicCymraeg Chrome extension running on S4C Clic with interactive Welsh subtitles"
+
+const description =
+  "ClicCymraeg is a Chrome extension for S4C Clic with instant Welsh word lookups, dual subtitles, one-click Anki flashcards, and watch-time tracking."
+
+const features = [
+  {
+    title: "Instant Hover Dictionary",
+    description:
+      "Hover over any word or multi-word Welsh phrase (e.g. wnes i, ar ôl, hyd yn oed) in the subtitles for immediate English definitions, with built-in handling for Welsh mutations, contractions, and colloquial forms.",
+  },
+  {
+    title: "Watch & Study Time Tracking",
+    description:
+      "Tracks your S4C watching time and active study time by programme and episode, with daily streaks, a 28-day heatmap, Chrome sync, and JSON backup and restore.",
+  },
+  {
+    title: "Auto-Pause & Rewind",
+    description:
+      "Pauses the video while you look up a word, then rewinds to the start of the line when you move your cursor away so you can hear it again in context.",
+  },
+  {
+    title: "Dual Subtitles & On-Demand English",
+    description:
+      "Toggle simultaneous Welsh and English subtitles with E, or reveal the English translation for a single line inside the word popup.",
+  },
+  {
+    title: "Subtitle History Drawer",
+    description:
+      "Open a scrollable transcript of recent lines with H to review earlier dialogue, hover for word or sentence translations, and click any line to jump straight back to that moment.",
+  },
+  {
+    title: "One-Click Anki Flashcards",
+    description:
+      "Send words directly to Anki via AnkiConnect with the bolded Welsh sentence, English translation, definition, video screenshot, and recorded audio clip. Configure cards with the visual card builder or custom field mapping.",
+  },
+  {
+    title: "Immersion Keyboard Shortcuts",
+    description:
+      "Navigate dialogue hands-free with R (replay line), A and D (previous and next line), E (dual subtitles), and H (subtitle history).",
+    wide: true,
+  },
+]
+
+const shortcuts = [
+  { key: "R", action: "Replay current line" },
+  { key: "A", action: "Previous line" },
+  { key: "D", action: "Next line" },
+  { key: "E", action: "Toggle dual subtitles" },
+  { key: "H", action: "Subtitle history drawer" },
+]
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "ClicCymraeg",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Chrome",
+  url: "https://reillyfeatherstone.com/clic-cymraeg/",
+  downloadUrl: storeUrl,
+  screenshot,
+  description,
+  author: {
+    "@type": "Person",
+    name: "Reilly Featherstone",
+    url: "https://reillyfeatherstone.com/",
+  },
+}
+---
+
+<BaseLayout
+  title="ClicCymraeg"
+  description={description}
+  image={screenshot}
+  imageAlt={screenshotAlt}
+  schema={schema}
+>
+  <div class="grid md:grid-cols-4 gap-8 pt-14 md:pt-20">
+    <div class="md:col-span-3">
+      <h1 class="text-[clamp(2.5rem,9vw,6.5rem)] font-medium leading-[0.95] tracking-tight">
+        ClicCymraeg
+      </h1>
+      <p class="text-muted mt-4 max-w-2xl">
+        ClicCymraeg is a Chrome extension that turns{" "}
+        <strong class="text-foreground">S4C Clic</strong> into a Welsh-learning
+        player, letting you watch Welsh TV with instant word lookups, dual
+        subtitles, one-click Anki flashcards, and watch-time tracking without
+        leaving the video.
+      </p>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-4 pt-8 border-b border-muted/25 pb-8">
+    <a
+      href={storeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-1.5 px-5 py-3 bg-accent text-sm text-background border border-accent hover:bg-accent-hover uppercase font-bold"
+    >
+      <span>Add to Chrome</span>
+      <IconArrowUpRight size={18} stroke={2} />
+    </a>
+    <a
+      href="#features"
+      class="flex items-center gap-1.5 px-5 py-3 bg-background text-sm text-foreground border border-muted uppercase font-medium hover:text-accent-hover"
+    >
+      <span>Key Features</span>
+      <IconArrowNarrowDown size={18} stroke={1.5} />
+    </a>
+  </div>
+
+  <div class="pt-10 pb-12 border-b border-muted/25">
+    <div class="overflow-hidden rounded-sm border border-muted/20 bg-card">
+      <Picture
+        class="block w-full h-auto"
+        src={screenshot}
+        alt={screenshotAlt}
+        quality="high"
+        formats={["avif", "webp", "png"]}
+        fallbackFormat="png"
+        loading="eager"
+        priority
+        inferSize
+      />
+    </div>
+  </div>
+
+  <section
+    id="features"
+    class="pt-12 pb-12 border-b border-muted/25 scroll-mt-8"
+  >
+    <h2 class="text-3xl mb-6">Key Features</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {features.map((feature) => (
+        <div
+          class:list={[
+            "bg-card p-6 md:p-8 rounded-sm border border-muted/20 flex flex-col gap-2",
+            feature.wide && "md:col-span-2",
+          ]}
+        >
+          <h3 class="text-lg font-medium tracking-wide uppercase">
+            {feature.title}
+          </h3>
+          <p class="text-muted text-sm leading-relaxed">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section
+    id="shortcuts"
+    class="pt-12 pb-12 border-b border-muted/25 scroll-mt-8"
+  >
+    <h2 class="text-3xl mb-6">Keyboard Shortcuts</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      {shortcuts.map((shortcut) => (
+        <div class="bg-card border border-muted/20 rounded-sm p-5 flex flex-col gap-3">
+          <kbd class="w-fit text-center px-3 py-1 rounded-sm bg-card-accent border border-muted/30 text-accent font-mono text-sm font-bold">
+            {shortcut.key}
+          </kbd>
+          <p class="text-sm text-muted">{shortcut.action}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="pt-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border border-muted/20 rounded-sm p-6 md:p-8">
+      <div>
+        <h2 class="text-xl font-medium mb-2">Support &amp; Feedback</h2>
+        <p class="text-muted text-sm max-w-xl">
+          Have a question, feature suggestion, or spotted a bug while using
+          ClicCymraeg? Feel free to get in touch.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <a
+          href="/contact/"
+          class="text-accent font-bold uppercase text-sm tracking-wide hover:text-accent-hover whitespace-nowrap"
+        >
+          Get in touch →
+        </a>
+        <a
+          href={storeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 px-5 py-3 bg-accent text-sm text-background border border-accent hover:bg-accent-hover uppercase font-bold whitespace-nowrap"
+        >
+          <span>Chrome Web Store</span>
+          <IconArrowUpRight size={18} stroke={2} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
